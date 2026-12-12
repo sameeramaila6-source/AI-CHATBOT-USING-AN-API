@@ -1,0 +1,13 @@
+from google import genai
+client = genai.Client(api_key="YOUR_API_KEY")
+print(" AI Chatbot Ready! (Type 'exit' to quit)\n")
+while True:
+    user_msg = input("You: ")
+    if user_msg.lower() == "exit":
+        print("Bot: Goodbye!")
+        break
+response = client.models.generate_content(
+        model="gemini-3.8-flash",
+        contents=user_msg
+    )
+    print("Bot:", response.text)
